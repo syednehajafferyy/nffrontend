@@ -107,12 +107,6 @@ export default function AuthPage() {
             {mode === 'login' ? 'Create Account' : 'Sign In'}
           </button>
         </div>
-
-        <div className="mt-5 p-4 bg-alabaster border border-hairline rounded-xl font-mono text-xs text-slate space-y-1">
-          <div className="text-ink font-semibold">Demo Accounts</div>
-          <div>Admin: admin@nordfeld.store / Admin123!</div>
-          <div>Customer: elena.rostova@example.com / Customer123!</div>
-        </div>
       </div>
     </div>
   );
