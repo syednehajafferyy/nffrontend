@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ShoppingCart, User, Shield, LogOut, Menu, X } from 'lucide-react';
+import { Search, ShoppingCart, User, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 
 export default function Navbar() {
-  const { user, isAdmin, logout } = useAuth();
+  const { user, logout } = useAuth();
   const { itemCount } = useCart();
   const location = useLocation();
   const [searchParams] = useSearchParams();
@@ -60,16 +60,6 @@ export default function Navbar() {
               )}
             </Link>
           ))}
-
-          {isAdmin && (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ink text-white hover:bg-neutral-800 transition-colors whitespace-nowrap"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              Admin
-            </Link>
-          )}
         </nav>
 
         {/* Right Action Icons */}
@@ -107,7 +97,7 @@ export default function Navbar() {
           {user ? (
             <div className="flex items-center gap-1.5 pl-1">
               <Link
-                to={isAdmin ? '/admin' : '/orders'}
+                to="/orders"
                 title={user.full_name}
                 className="w-8 h-8 rounded-full bg-ink text-white text-xs font-semibold flex items-center justify-center hover:bg-neutral-800 transition-colors"
               >
@@ -170,15 +160,6 @@ export default function Navbar() {
                   {item.label}
                 </Link>
               ))}
-              {isAdmin && (
-                <Link
-                  to="/admin"
-                  onClick={() => setMobileOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-semibold text-ink bg-alabaster flex items-center gap-2"
-                >
-                  <Shield className="w-4 h-4" /> Admin Portal
-                </Link>
-              )}
             </div>
           </motion.nav>
         )}

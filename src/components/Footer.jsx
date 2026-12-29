@@ -24,11 +24,6 @@ export default function Footer() {
                   Studio Audio
                 </Link>
               </li>
-              <li>
-                <Link to="/admin" className="hover:text-ink transition-colors">
-                  Admin Portal
-                </Link>
-              </li>
             </ul>
           </div>
 
