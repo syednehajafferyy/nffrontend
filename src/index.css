@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Instrument Sans', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #141414;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified retail button & input tokens */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white px-6 py-3 text-sm font-semibold transition-colors hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-white text-ink border border-hairline px-6 py-3 text-sm font-semibold transition-colors hover:border-ink disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap;
+}
+
+.btn-signal {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-signal text-white px-6 py-3 text-sm font-semibold transition-colors hover:bg-signal-dark disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap;
+}
+
+.input-field {
+  @apply w-full h-11 bg-white border border-hairline rounded-xl px-4 text-sm text-ink placeholder:text-slate/60 focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 transition-colors;
+}
